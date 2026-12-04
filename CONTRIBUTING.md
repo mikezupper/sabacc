@@ -19,7 +19,7 @@ problems go through [private reporting](SECURITY.md), never a public issue.
 
 ## Set up
 
-You need Node 24 and npm.
+You need Node 24 or newer and npm.
 
 ```bash
 git clone https://github.com/<you>/sabacc.git && cd sabacc

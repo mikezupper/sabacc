@@ -1,24 +1,24 @@
 # The Sabacc server image: the built site (classic + 3D pages) and the multiplayer
-# server on one port. Node 24 runs the server's TypeScript directly.
+# server on one port. Node 26 (LTS) runs the server's TypeScript directly.
 #
 #   ./scripts/docker-build.sh            # tags: <git sha> and latest (linux/amd64)
 #   docker run -p 8080:8080 -v sabacc-data:/data sabacc
 #
 # See docs/DEPLOY.md.
 
-FROM node:24-slim AS build
+FROM node:26-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-FROM node:24-slim AS deps
+FROM node:26-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 
-FROM node:24-slim
+FROM node:26-slim
 ENV NODE_ENV=production \
     PORT=8080 \
     DATA_DIR=/data \

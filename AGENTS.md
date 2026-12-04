@@ -78,7 +78,7 @@ open `http://localhost:5173/?seed=42`. The page shows the seed; put it in bug be
 ## CI
 
 GitHub Actions uses fresh Xode workers (label `xode-linux-x64`) through this personal
-repository's registration. `.github/workflows/ci.yml` installs Node 24 and Chromium's system
+repository's registration. `.github/workflows/ci.yml` installs Node 26 and Chromium's system
 dependencies, then runs `npm run check` on pushes to `main` and manual runs only. There is no
 GitHub-hosted fallback and no runner on the development machine.
 
